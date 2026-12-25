@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengolahan Citra Digital — 2517051042</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#brandGrad)" stroke-width="1.8"/>
+              <circle cx="9.5" cy="9.5" r="2.2" fill="#D4B475"/>
+              <path d="M4.5 17.5l4.8-4.5 3.7 3.2 2.9-2.8 3.6 4.1" stroke="url(#brandGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="3" y1="3" x2="21" y2="21">
+                  <stop stop-color="#93C5FD"/>
+                  <stop offset="1" stop-color="#D4B475"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Pengolahan Citra Digital</h1>
+            <p>Proyek UAS · Mandiri</p>
+          </div>
+        </div>
+        <div class="npm-pill" title="Fitur Pilihan sesuai digit terakhir NPM (2 = Morfologi Citra)">
+          <span class="npm-dot"></span>
+          <span class="mono">NPM 2517051042</span>
+          <span class="npm-divider"></span>
+          <span class="npm-choice">Morfologi Citra</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <input type="file" id="uploadPrimary" accept="image/*" hidden>
+        <input type="file" id="uploadSecondary" accept="image/*" hidden>
+        <input type="file" id="uploadReference" accept="image/*" hidden>
+
+        <button class="btn btn-ghost" id="btnSamplePicker" title="Pilih citra sampel bawaan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Sampel</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnUploadPrimary" title="Unggah citra utama dari perangkat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Unggah Citra</span>
+        </button>
+
+        <button class="btn btn-ghost" id="btnUseAsInput" title="Jadikan citra hasil sebagai citra input baru">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>Jadikan Input</span>
+        </button>
+
+        <button class="btn btn-primary" id="btnDownload" title="Unduh citra hasil sebagai PNG">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-frame">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-group">
+          <div class="sidebar-label">Fitur Wajib</div>
+          <nav class="nav-list" aria-label="Fitur Wajib">
+            <button class="nav-item active" data-module="color">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>
+              </span>
+              <span class="nav-copy">
+                <span class="nav-title">Konversi Warna</span>
+                <span class="nav-sub">Gray, Biner, HSV, YCbCr</span>
+              </span>
+            </button>
+
+            <button class="nav-item" data-module="pixel">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+              </span>
+              <span class="nav-copy">
+                <span class="nav-title">Operasi Piksel</span>
+                <span class="nav-sub">Aritmetika, Logika, Intensitas, Ambang</span>
+              </span>
+            </button>
+
+            <button class="nav-item" data-module="histogram">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9" rx="0.8"/><rect x="10.5" y="5" width="3" height="15" rx="0.8"/><rect x="16" y="8" width="3" height="12" rx="0.8"/></svg>
+              </span>
+              <span class="nav-copy">
+                <span class="nav-title">Histogram Citra</span>
+                <span class="nav-sub">Analisis, Stretching, Matching</span>
+              </span>
+            </button>
+
+            <button class="nav-item" data-module="geometry">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              </span>
+              <span class="nav-copy">
+                <span class="nav-title">Transformasi Geometri</span>
+                <span class="nav-sub">Translasi, Rotasi, Scaling, Flip</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-label sidebar-label-gold">Fitur Pilihan • 2517051042</div>
+          <nav class="nav-list" aria-label="Fitur Pilihan">
+            <button class="nav-item nav-item-choice" data-module="morphology">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.22"/></svg>
+              </span>
+              <span class="nav-copy">
+                <span class="nav-title">Morfologi Citra</span>
+                <span class="nav-sub">Erosion, Dilation, Opening, Closing</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="source-card">
+            <div class="source-card-header">
+              <span>Citra Sumber</span>
+              <span class="mono" id="sourceDims">—</span>
+            </div>
+            <div class="source-preview-wrap">
+              <canvas id="sourceThumb" width="220" height="124"></canvas>
+              <span class="source-name" id="sourceName">Memuat…</span>
+            </div>
+            <div class="source-card-actions">
+              <button class="mini-btn" id="btnResetParams">Reset Parameter</button>
+              <button class="mini-btn" id="btnRestoreOriginal">Citra Awal</button>
+            </div>
+          </div>
+          <div class="sidebar-meta">
+            <span>Pengolahan Citra Digital · UAS</span>
+            <span class="mono">NPM 2517051042</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <!-- Module Header -->
+        <section class="module-header">
+          <div class="module-title-block">
+            <div class="module-eyebrow" id="moduleEyebrow">Fitur Wajib</div>
+            <h2 id="moduleTitle">Konversi Warna</h2>
+            <p id="moduleDesc">Transformasi citra dari ruang warna RGB ke Grayscale, Biner, HSV, dan YCbCr.</p>
+          </div>
+          <div class="view-switcher" id="viewSwitcher" role="tablist" aria-label="Mode Tampilan">
+            <button class="seg-btn active" data-view="side-by-side" role="tab">Berdampingan</button>
+            <button class="seg-btn" data-view="split" role="tab">Split Slider</button>
+            <button class="seg-btn" data-view="compare" id="btnViewCompare" role="tab" hidden>Perbandingan</button>
+          </div>
+        </section>
+
+        <!-- Sub-method Tabs -->
+        <div class="method-tabs" id="methodTabs" role="tablist"></div>
+
+        <!-- Stage + Controls Layout -->
+        <section class="workspace-grid">
+          <!-- Visual Stage -->
+          <div class="stage-column">
+            <div class="card stage-card" id="stageCard">
+              <!-- Side-by-side View -->
+              <div class="stage-view stage-side" id="viewSideBySide">
+                <div class="canvas-pane">
+                  <div class="pane-header">
+                    <span class="pane-label" id="originalLabel">Citra Asli</span>
+                    <span class="pane-meta mono" id="originalMeta">—</span>
+                  </div>
+                  <div class="canvas-well" id="originalWell">
+                    <canvas id="canvasOriginal"></canvas>
+                  </div>
+                </div>
+                <div class="canvas-pane" id="secondaryPane" hidden>
+                  <div class="pane-header">
+                    <span class="pane-label" id="secondaryLabel">Citra Kedua (B)</span>
+                    <button class="text-btn" id="btnQuickUploadB">Ganti</button>
+                  </div>
+                  <div class="canvas-well">
+                    <canvas id="canvasSecondary"></canvas>
+                  </div>
+                </div>
+                <div class="canvas-pane pane-result">
+                  <div class="pane-header">
+                    <span class="pane-label pane-label-accent" id="resultLabel">Hasil Pemrosesan</span>
+                    <span class="pane-meta mono" id="resultMeta">—</span>
+                  </div>
+                  <div class="canvas-well" id="resultWell">
+                    <canvas id="canvasResult"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Split Comparison Slider View -->
+              <div class="stage-view stage-split" id="viewSplit" hidden>
+                <div class="pane-header">
+                  <span class="pane-label">Geser pembatas untuk membandingkan Asli vs Hasil</span>
+                  <span class="pane-meta mono" id="splitPctLabel">50%</span>
+                </div>
+                <div class="split-container" id="splitContainer">
+                  <canvas id="canvasSplitResult" class="split-base"></canvas>
+                  <div class="split-overlay" id="splitOverlay">
+                    <canvas id="canvasSplitOriginal"></canvas>
+                  </div>
+                  <div class="split-divider" id="splitDivider">
+                    <div class="split-handle" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                  </div>
+                  <span class="split-tag split-tag-left">Asli</span>
+                  <span class="split-tag split-tag-right" id="splitRightTag">Hasil</span>
+                </div>
+              </div>
+
+              <!-- Compare All View (for Morphology 2x2 Grid & Color/Histogram multi-view) -->
+              <div class="stage-view stage-compare" id="viewCompare" hidden>
+                <div class="compare-header">
+                  <span class="pane-label pane-label-gold" id="compareTitle">Perbandingan Semua Operasi Morfologi</span>
+                  <button class="btn btn-ghost btn-sm" id="btnDownloadCompare">Unduh Lembar Perbandingan</button>
+                </div>
+                <div class="compare-grid" id="compareGrid"></div>
+              </div>
+
+              <!-- Live Pixel Inspector Strip -->
+              <div class="inspector-strip" id="inspectorStrip">
+                <div class="inspector-swatch" id="inspectorSwatch"></div>
+                <div class="inspector-item"><span class="insp-key">XY</span><span class="mono" id="inspXY">—</span></div>
+                <div class="inspector-item"><span class="insp-key">RGB</span><span class="mono" id="inspRGB">—</span></div>
+                <div class="inspector-item"><span class="insp-key">Gray</span><span class="mono" id="inspGray">—</span></div>
+                <div class="inspector-item"><span class="insp-key">HSV</span><span class="mono" id="inspHSV">—</span></div>
+                <div class="inspector-item"><span class="insp-key">YCbCr</span><span class="mono" id="inspYCbCr">—</span></div>
+                <div class="inspector-hint">Arahkan kursor ke kanvas</div>
+              </div>
+            </div>
+
+            <!-- Live Metrics Strip -->
+            <div class="metrics-row" id="metricsRow"></div>
+
+            <!-- Dynamic Extra Visualization Panel (Histogram charts, Intensity curve, Matrix, etc.) -->
+            <div class="card viz-card" id="vizCard" hidden>
+              <div class="viz-header">
+                <h3 id="vizTitle">Visualisasi Data</h3>
+                <div class="viz-legend" id="vizLegend"></div>
+              </div>
+              <div class="viz-body" id="vizBody"></div>
+            </div>
+          </div>
+
+          <!-- Controls Panel -->
+          <aside class="controls-column">
+            <div class="card controls-card">
+              <div class="controls-header">
+                <h3>Parameter &amp; Kontrol</h3>
+                <span class="proc-badge mono" id="procTimeBadge">0 ms</span>
+              </div>
+              <div class="controls-body" id="controlsBody"></div>
+            </div>
+
+            <!-- Theory & Formula Card -->
+            <div class="card theory-card" id="theoryCard">
+              <div class="theory-header">
+                <div>
+                  <div class="theory-eyebrow">Teori, Rumus &amp; Analisis</div>
+                  <h3 id="theoryTitle">—</h3>
+                </div>
+              </div>
+              <div class="formula-box mono" id="theoryFormula">—</div>
+              <p class="theory-desc" id="theoryDesc">—</p>
+              <div class="analysis-box">
+                <div class="analysis-label">Analisis Hasil Saat Ini</div>
+                <div class="analysis-text" id="theoryAnalysis">—</div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Sample Picker Modal -->
+  <div class="modal-backdrop" id="sampleModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sampleModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="sampleModalTitle">Pilih Citra Sampel Bawaan</h3>
+          <p>Dihasilkan secara prosedural beresolusi tinggi, berjalan 100% offline.</p>
+        </div>
+        <button class="icon-close" id="closeSampleModal" aria-label="Tutup modal">&times;</button>
+      </div>
+      <div class="sample-grid" id="sampleGrid"></div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div class="modal-backdrop" id="zoomModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="zoomModalTitle">Pratinjau Detail</h3>
+          <p id="zoomModalSub">—</p>
+        </div>
+        <div class="modal-header-actions">
+          <button class="btn btn-secondary btn-sm" id="btnDownloadZoom">Unduh Gambar</button>
+          <button class="icon-close" id="closeZoomModal" aria-label="Tutup modal">&times;</button>
+        </div>
+      </div>
+      <div class="zoom-canvas-wrap">
+        <canvas id="zoomCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-box">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <h3>Lepaskan gambar di sini</h3>
+      <p>Mendukung JPG, PNG, WebP untuk langsung dianalisis</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <!-- Structured Classic Scripts (works cleanly via file:// AND HTTPS deploy) -->
+  <script src="js/core.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/histogram.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/morphology.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
